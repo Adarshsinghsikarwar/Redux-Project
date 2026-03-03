@@ -1,7 +1,10 @@
-import React from "react";
-
+import Home from "./Home";
 const Product = () => {
-  return <div>Product</div>;
+  return (
+    <div>
+      <Home />
+    </div>
+  );
 };
 
 export default Product;

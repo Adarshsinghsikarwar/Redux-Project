@@ -9,7 +9,6 @@ const SignIn = () => {
   const handleSubmit = async (data) => {
     const user = await dispatch(asyncSignIn(data));
     if (user) {
-      localStorage.setItem("user", JSON.stringify(user));
       navigate("/");
     }
   };

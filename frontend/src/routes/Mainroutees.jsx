@@ -16,6 +16,7 @@ import EditProfile from "../components/EditProfile";
 import MyPurchases from "../components/MyPurchases";
 import WishListHistory from "../components/WishListHistory";
 import ChangePassword from "../components/ChangePassword";
+import ProductDetail from "../components/ProductDetail";
 
 const Mainroutees = () => {
   const { user } = useSelector((state) => state.user);
@@ -30,6 +31,8 @@ const Mainroutees = () => {
             </GuestRoute>
           }
         />
+
+        <Route path="/product/:id" element={<ProductDetail />} />
 
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
@@ -63,11 +66,19 @@ const Mainroutees = () => {
         >
           {/* Default redirect: /profile → /profile/edit */}
           <Route index element={<Navigate to="edit" replace />} />
-          <Route path="edit"              element={<EditProfile />} />
-          <Route path="my-purchases"      element={<MyPurchases />} />
+          <Route path="edit" element={<EditProfile />} />
+          <Route path="my-purchases" element={<MyPurchases />} />
           <Route path="wishlists-history" element={<WishListHistory />} />
-          <Route path="password"          element={<ChangePassword />} />
-          <Route path="addresses"         element={<div className="p-8 text-slate-500 italic text-center"><p className="text-4xl mb-4">📍</p><p>Address Book coming soon.</p></div>} />
+          <Route path="password" element={<ChangePassword />} />
+          <Route
+            path="addresses"
+            element={
+              <div className="p-8 text-slate-500 italic text-center">
+                <p className="text-4xl mb-4">📍</p>
+                <p>Address Book coming soon.</p>
+              </div>
+            }
+          />
         </Route>
 
         {/* Signin / Signup — blocked for logged-in users */}
