@@ -2,29 +2,24 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { asyncGetProduct } from "../store/actions/productActions";
-import { asyncAddToCart } from "../store/actions/userActions";
+import useCart from "../hooks/useCart";
+import useWishlist from "../hooks/useWishlist";
+import { formatPrice } from "../utils/formatters";
 
 const ProductDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const user = useSelector((state) => state.user.user);
+  // ✅ Hooks handle all business logic
+  const { addToCart } = useCart();
+  const { isWishlisted, addToWishlist, removeFromWishlist } = useWishlist();
+  const wishlisted = isWishlisted(Number(id) || id);
 
-  const handleProtectedClick = (type) => {
-    if (!user) {
-      navigate("/profile/signin");
-      return;
-    }
-    if (type === "cart") {
-      dispatch(asyncAddToCart(product)); // ✅ proper Redux action
-      return;
-    }
-  };
+  // Try Redux first, fall back to API
   const productFromStore = useSelector((state) =>
     state.products.products.find((p) => String(p.id) === String(id)),
   );
-
   const [product, setProduct] = useState(productFromStore || null);
   const [loading, setLoading] = useState(!productFromStore);
 
@@ -56,6 +51,9 @@ const ProductDetail = () => {
       </div>
     );
 
+  const handleWishlist = () =>
+    wishlisted ? removeFromWishlist(product.id) : addToWishlist(product);
+
   return (
     <div className="min-h-screen bg-gray-100 px-6 py-12 font-sans">
       <button
@@ -67,7 +65,7 @@ const ProductDetail = () => {
 
       <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-md overflow-hidden border border-gray-200 flex flex-col md:flex-row">
         {/* Image */}
-        <div className="bg-gray-100 flex items-center justify-center p-10 md:w-1/2">
+        <div className="bg-gray-100 flex items-center justify-center p-10 md:w-1/2 relative">
           <img
             src={product.image}
             alt={product.title}
@@ -87,21 +85,25 @@ const ProductDetail = () => {
             {product.description}
           </p>
           <p className="text-3xl font-extrabold text-gray-900">
-            ${product.price}
+            {formatPrice(product.price)}
           </p>
 
-          <div className="flex gap-2 mt-auto">
+          <div className="flex gap-3 mt-auto">
             <button
-              onClick={() => handleProtectedClick("cart")}
-              className="flex-1 cursor-pointer bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2 rounded-lg transition-colors duration-200"
+              onClick={() => addToCart(product)}
+              className="flex-1 cursor-pointer bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition-colors border-0"
             >
               🛒 Add to Cart
             </button>
             <button
-              onClick={() => handleProtectedClick("wishlist")}
-              className="flex-1 cursor-pointer border border-indigo-600 text-indigo-600 hover:bg-indigo-50 text-xs font-bold py-2 rounded-lg transition-colors duration-200"
+              onClick={handleWishlist}
+              className={`flex-1 cursor-pointer font-bold py-3 rounded-xl transition-colors border ${
+                wishlisted
+                  ? "bg-pink-50 border-pink-400 text-pink-500 hover:bg-pink-100"
+                  : "border-indigo-600 text-indigo-600 hover:bg-indigo-50"
+              }`}
             >
-              Save to Wishlist
+              {wishlisted ? "❤️ Wishlisted" : "🤍 Save to Wishlist"}
             </button>
           </div>
         </div>

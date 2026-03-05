@@ -1,18 +1,15 @@
 import React from "react";
-import { useSelector } from "react-redux";
+import useAuth from "../hooks/useAuth";
 
 const EditProfile = () => {
-  const userString = localStorage.getItem("user");
-  const user = userString ? JSON.parse(userString) : {};
+  const { user } = useAuth(); // ✅ reads from Redux, not localStorage directly
 
   return (
     <div>
       <h1 className="text-2xl font-bold text-slate-800 mb-1 italic">
         Edit Profile
       </h1>
-      <p className="text-slate-400 text-sm mb-8">
-        Update your personal information.
-      </p>
+      <p className="text-slate-400 text-sm mb-8">Your personal information.</p>
 
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 space-y-6 max-w-lg">
         <div>
@@ -20,7 +17,7 @@ const EditProfile = () => {
             Full Name
           </label>
           <div className="px-4 py-3 bg-slate-50 rounded-xl text-slate-700 font-medium border border-slate-200">
-            {user.name || "—"}
+            {user?.name || "—"}
           </div>
         </div>
         <div>
@@ -28,7 +25,7 @@ const EditProfile = () => {
             Email
           </label>
           <div className="px-4 py-3 bg-slate-50 rounded-xl text-slate-700 font-medium border border-slate-200">
-            {user.email || "—"}
+            {user?.email || "—"}
           </div>
         </div>
         <div>
@@ -37,9 +34,9 @@ const EditProfile = () => {
           </label>
           <div className="px-4 py-3 bg-slate-50 rounded-xl border border-slate-200">
             <span
-              className={`text-sm font-semibold px-2 py-0.5 rounded-full ${user.isAdmin ? "bg-indigo-100 text-indigo-600" : "bg-slate-200 text-slate-600"}`}
+              className={`text-sm font-semibold px-2 py-0.5 rounded-full ${user?.isAdmin ? "bg-indigo-100 text-indigo-600" : "bg-slate-200 text-slate-600"}`}
             >
-              {user.isAdmin ? "Admin" : "Customer"}
+              {user?.isAdmin ? "Admin" : "Customer"}
             </span>
           </div>
         </div>

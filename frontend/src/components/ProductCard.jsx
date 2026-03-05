@@ -1,7 +1,8 @@
 import React from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
-import { asyncAddToCart } from "../store/actions/userActions";
+import { Link } from "react-router-dom";
+import useCart from "../hooks/useCart";
+import useWishlist from "../hooks/useWishlist";
+import { formatPrice } from "../utils/formatters";
 
 const StarRating = ({ rating = 4 }) => (
   <div className="flex gap-0.5">
@@ -22,59 +23,57 @@ const StarRating = ({ rating = 4 }) => (
 const ProductCard = ({ product }) => {
   const rating = product.id % 2 === 0 ? 5 : 4;
 
-  const user = useSelector((state) => state.user.user);
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
+  // ✅ All business logic lives in hooks — component stays clean
+  const { addToCart } = useCart();
+  const { isWishlisted, addToWishlist, removeFromWishlist } = useWishlist();
+  const wishlisted = isWishlisted(product.id);
 
   const handleAddToCart = (e) => {
     e.preventDefault();
-    if (!user) {
-      navigate("/profile/signin");
-      return;
-    }
-    dispatch(asyncAddToCart(product));
+    addToCart(product);
   };
 
-  const handleMoreInfo = (e) => {
+  const handleWishlist = (e) => {
     e.preventDefault();
-    navigate(`/product/${product.id}`);
+    wishlisted ? removeFromWishlist(product.id) : addToWishlist(product);
   };
 
   return (
     <Link
       to={`/product/${product.id}`}
-      className="flex flex-col bg-white rounded-2xl shadow-md overflow-hidden border border-gray-200 transition-transform duration-500 hover:scale-95 cursor-pointer"
+      className="flex flex-col bg-white rounded-2xl shadow-md overflow-hidden border border-gray-200 transition-transform duration-500 hover:scale-95 cursor-pointer no-underline"
     >
-      <div className="h-48 bg-gray-100 flex items-center justify-center p-4">
+      {/* Image */}
+      <div className="h-48 bg-gray-100 flex items-center justify-center p-4 relative">
         <img
           src={product.image}
           alt={product.title}
           className="max-h-40 max-w-[85%] object-contain"
         />
+        {/* Wishlist heart */}
+        <button
+          onClick={handleWishlist}
+          className="absolute top-3 right-3 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-sm border border-gray-100 cursor-pointer text-base transition-transform hover:scale-110"
+          title={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
+        >
+          {wishlisted ? "❤️" : "🤍"}
+        </button>
       </div>
 
+      {/* Body */}
       <div className="flex flex-col flex-1 gap-2 p-4">
-        {/* Category */}
         <span className="text-xs font-semibold text-indigo-500 uppercase tracking-wider">
           {product.category || "General"}
         </span>
-
-        {/* Title */}
         <h2 className="text-gray-800 text-sm font-bold leading-snug line-clamp-2">
           {product.title}
         </h2>
-
-        {/* Description */}
         <p className="text-gray-500 text-xs leading-relaxed line-clamp-2">
           {product.description}
         </p>
-
-        {/* Stars */}
         <StarRating rating={rating} />
-
-        {/* Price */}
         <p className="text-xl font-extrabold text-gray-900 mt-1">
-          ${product.price}
+          {formatPrice(product.price)}
         </p>
 
         {/* Buttons */}
@@ -85,12 +84,13 @@ const ProductCard = ({ product }) => {
           >
             🛒 Add to Cart
           </button>
-          <button
-            onClick={handleMoreInfo}
-            className="flex-1 cursor-pointer border border-indigo-600 text-indigo-600 hover:bg-indigo-50 text-xs font-bold py-2 rounded-lg transition-colors duration-200"
+          <Link
+            to={`/product/${product.id}`}
+            onClick={(e) => e.stopPropagation()}
+            className="flex-1 text-center cursor-pointer border border-indigo-600 text-indigo-600 hover:bg-indigo-50 text-xs font-bold py-2 rounded-lg transition-colors duration-200 no-underline"
           >
             More Info
-          </button>
+          </Link>
         </div>
       </div>
     </Link>

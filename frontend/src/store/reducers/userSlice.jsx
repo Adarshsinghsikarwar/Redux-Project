@@ -8,36 +8,44 @@ const userSlice = createSlice({
   name: "user",
   initialState,
   reducers: {
-    // Called after login — saves the full user object
     setCurrentUser: (state, action) => {
       state.user = action.payload;
     },
-
-    // Called after logout
     logout: (state) => {
       state.user = null;
     },
-
-    // Add a product to the cart array inside the user object
     addToCart: (state, action) => {
-      const product = action.payload;
-      // Avoid duplicates — if already in cart, skip
-      const alreadyInCart = state.user.cart.some(
-        (item) => item.id === product.id,
-      );
-      if (!alreadyInCart) {
-        state.user.cart.push(product);
-      }
+      const alreadyIn = state.user.cart.some((i) => i.id === action.payload.id);
+      if (!alreadyIn) state.user.cart.push(action.payload);
     },
-
-    // Remove a product from the cart by its id
     removeFromCart: (state, action) => {
-      const productId = action.payload;
-      state.user.cart = state.user.cart.filter((item) => item.id !== productId);
+      state.user.cart = state.user.cart.filter((i) => i.id !== action.payload);
+    },
+    addToWishlist: (state, action) => {
+      const alreadyIn = state.user.wishlist.some(
+        (i) => i.id === action.payload.id,
+      );
+      if (!alreadyIn) state.user.wishlist.push(action.payload);
+    },
+    removeFromWishlist: (state, action) => {
+      state.user.wishlist = state.user.wishlist.filter(
+        (i) => i.id !== action.payload,
+      );
+    },
+    addOrder: (state, action) => {
+      state.user.orders.push(action.payload);
+      state.user.cart = []; // clear cart after order
     },
   },
 });
 
 export default userSlice.reducer;
-export const { setCurrentUser, logout, addToCart, removeFromCart } =
-  userSlice.actions;
+export const {
+  setCurrentUser,
+  logout,
+  addToCart,
+  removeFromCart,
+  addToWishlist,
+  removeFromWishlist,
+  addOrder,
+} = userSlice.actions;

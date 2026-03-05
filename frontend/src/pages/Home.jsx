@@ -6,7 +6,6 @@ import ProductCard from "../components/ProductCard";
 const Home = () => {
   const dispatch = useDispatch();
   const products = useSelector((state) => state.products.products);
-
   useEffect(() => {
     dispatch(asyncGetProducts());
   }, []);

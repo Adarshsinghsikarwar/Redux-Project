@@ -17,9 +17,21 @@ import MyPurchases from "../components/MyPurchases";
 import WishListHistory from "../components/WishListHistory";
 import ChangePassword from "../components/ChangePassword";
 import ProductDetail from "../components/ProductDetail";
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { asyncGetProducts } from "../store/actions/productActions";
+//import { logout } from "../store/reducers/userSlice";
 
 const Mainroutees = () => {
   const { user } = useSelector((state) => state.user);
+
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (user) {
+      dispatch(asyncGetProducts());
+    }
+  }, [user]);
   return (
     <div>
       <Routes>
