@@ -73,16 +73,13 @@ const Navbar = () => {
             className="p-2 hover:bg-slate-800 rounded-full transition-colors relative"
           >
             <Heart className="w-5 h-5" />
-            <span className="absolute top-1 right-1 w-2 h-2 bg-indigo-500 rounded-full"></span>
+            
           </NavLink>
           <NavLink
             to="/carts"
             className="p-2 hover:bg-slate-800 rounded-full transition-colors relative"
           >
             <ShoppingCart className="w-5 h-5" />
-            <span className="absolute -top-1 -right-1 bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
-              3
-            </span>
           </NavLink>
           <NavLink
             to="/profile"

@@ -64,9 +64,9 @@ const ProfileDashboard = () => {
   const counts = { orders: orders.length, wishlist: wishlistItems.length };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex">
+    <div className=" bg-slate-100 flex">
       {/* ── Sidebar ── */}
-      <aside className="w-72 min-h-screen bg-white shadow-xl flex flex-col shrink-0">
+      <aside className="w-72 min-h-[92vh] bg-white shadow-xl flex flex-col shrink-0">
         {/* Avatar */}
         <div className="bg-gradient-to-br from-indigo-600 to-violet-700 px-6 py-8 text-white">
           <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mb-3 text-3xl font-extrabold uppercase select-none">
@@ -127,7 +127,7 @@ const ProfileDashboard = () => {
         </nav>
 
         {/* Logout */}
-        <div className="p-4 border-t border-slate-100">
+        <div className="p-4  border-t border-slate-100">
           <button
             onClick={handleLogout}
             className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 transition-all duration-200 font-medium text-sm italic border-0 bg-transparent cursor-pointer"
